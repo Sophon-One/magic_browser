@@ -1,0 +1,71 @@
+### MagicBrowser API 测试脚本
+### 使用 VS Code 的 REST Client 插件或直接复制为 curl 命令
+
+### 1. 健康检查
+GET http://localhost:3000/health
+
+###
+
+### 2. Extract - 提取页面标题
+POST http://localhost:3000/extract
+Content-Type: application/json
+
+{
+  "url": "https://www.example.com",
+  "task": "What is the page title?"
+}
+
+###
+
+### 3. Execute - 使用 Extract 方法
+POST http://localhost:3000/execute
+Content-Type: application/json
+
+{
+  "url": "https://www.example.com",
+  "task": "获取页面标题",
+  "method": "extract"
+}
+
+
+### 4. Agent - 多步骤任务
+POST http://localhost:3000/execute
+Content-Type: application/json
+
+{
+  "url": "https://www.example.com",
+  "task": "Get the page title and then find all links",
+  "method": "agent"
+}
+
+###
+
+### 5. Extract - 搜索百度
+POST http://localhost:3000/extract
+Content-Type: application/json
+
+{
+  "url": "https://www.baidu.com",
+  "task": "提取搜索框的位置信息"
+}
+
+###
+
+### 6. Act - 在百度搜索框输入文字
+POST http://localhost:3000/act
+Content-Type: application/json
+
+{
+  "url": "https://www.baidu.com",
+  "task": "在搜索框输入 '双色球'，然后搜索 获取 第一条双色球 开奖号码 "
+}
+
+### ttt. Agent - 多步骤任务
+POST http://localhost:3000/execute
+Content-Type: application/json
+
+{
+  "url": "https://www.baidu.com",
+  "task": "在搜索框输入 '双色球'，然后搜索 获取 第一条双色球 开奖号码",
+  "method": "agent"
+}

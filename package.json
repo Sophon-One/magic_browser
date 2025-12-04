@@ -1,0 +1,39 @@
+{
+  "name": "magic-browser",
+  "version": "1.0.0",
+  "description": "AI-powered browser automation tool based on Stagehand",
+  "main": "dist/server.js",
+  "scripts": {
+    "predev": "chcp 65001",
+    "dev": "tsx src/server.ts",
+    "build": "tsc",
+    "prestart": "chcp 65001",
+    "start": "node dist/server.js",
+    "pretest": "chcp 65001",
+    "test": "tsx src/test.ts"
+  },
+  "keywords": [
+    "automation",
+    "browser",
+    "ai",
+    "stagehand"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^3.0.3",
+    "@ai-sdk/openai": "^2.0.77",
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "zod": "^3.25.76",
+    "deepmerge": "^4.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/cors": "^2.8.17",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}
