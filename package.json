@@ -10,7 +10,10 @@
     "prestart": "chcp 65001",
     "start": "node dist/server.js",
     "pretest": "chcp 65001",
-    "test": "tsx src/test.ts"
+    "test": "tsx src/test.ts",
+    "prelogin": "chcp 65001",
+    "login": "tsx src/login-tool.ts",
+    "test-server": "node test-server.js"
   },
   "keywords": [
     "automation",

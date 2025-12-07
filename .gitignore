@@ -45,6 +45,9 @@ playwright/.cache/
 stagehand_cache/
 .browserbase/
 
+# Browser Profiles（包含登录信息等敏感数据，请勿提交）
+browser-profiles/
+
 # Temporary test files (调试时创建的临时文件)
 test-*.ts
 test-*.js

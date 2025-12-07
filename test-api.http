@@ -57,15 +57,25 @@ Content-Type: application/json
 
 {
   "url": "https://www.baidu.com",
-  "task": "在搜索框输入 '双色球'，然后搜索 获取 第一条双色球 开奖号码 "
+  "task": "在搜索框输入 '双色球'"
 }
 
-### ttt. Agent - 多步骤任务
+### 自定义. Agent - 多步骤任务
 POST http://localhost:3000/execute
 Content-Type: application/json
 
 {
   "url": "https://www.baidu.com",
-  "task": "在搜索框输入 '双色球'，然后搜索 获取 第一条双色球 开奖号码",
+  "task": "在搜索框输入 '双色球'，然后点击百度一下按钮。 搜索框的dom div id 为 chat-input-area ， 百度一下的dom div id 为 :chat-submit-button",
+  "method": "agent"
+}
+
+### 自定义. Agent - 多步骤任务
+POST http://localhost:3000/execute
+Content-Type: application/json
+
+{
+  "url": "https://sora.chatgpt.com/profile",
+  "task": "输入框输入:一只可爱的猫。然后点击提交按钮 。说明输入的dom 里面有 placeholder=\"Describe your video.\",提交按钮 dom 包含 <span class=\"sr-only\">Create video</span>",
   "method": "agent"
 }
